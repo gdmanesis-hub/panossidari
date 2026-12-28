@@ -39,6 +39,8 @@ AddType font/woff2 .woff2
     <FilesMatch "\.(css|js)$">
         Header set Cache-Control "public, max-age=604800"
     </FilesMatch>
+    # Review copy on ergastiri.net: keep pages, photos and files out of search engines (also in includes/head.php)
+    Header always set X-Robots-Tag "noindex, nofollow" "expr=%{HTTP_HOST} =~ m#(^|\.)ergastiri\.net(:[0-9]+)?$#i"
     Header always set X-Content-Type-Options "nosniff"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set X-Frame-Options "SAMEORIGIN"

@@ -17,6 +17,8 @@ $_host = strtolower((string) preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?
 define('IS_LOCAL', in_array($_host, ['localhost', '127.0.0.1', '[::1]'], true)
     && in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true));
 define('IS_PRODUCTION', !IS_LOCAL);
+// The review copy must not be indexed; any other host (the real domain) is
+define('IS_REVIEW', (bool) preg_match('/(^|\.)ergastiri\.net$/', $_host));
 define('IS_HTTPS', (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 ini_set('display_errors', IS_LOCAL ? '1' : '0');

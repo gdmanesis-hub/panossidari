@@ -9,6 +9,9 @@ $seo = $settings['seo'][$pageKey ?? ''] ?? ['title' => SITE_NAME . ' - Sidari, C
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+<?php if (IS_REVIEW): ?>
+    <meta name="robots" content="noindex, nofollow">
+<?php endif; ?>
     <title><?= e($seo['title']) ?></title>
     <meta name="description" content="<?= e($seo['description']) ?>">
     <link rel="icon" href="img/favicon.png">
