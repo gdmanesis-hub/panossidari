@@ -1,5 +1,6 @@
 <?php
 $pageKey = 'booking';
+$heroImage = 'img/slider/studios-apts-in-sidari-corfu.webp';
 require __DIR__ . '/includes/content.php';
 $selected = query_str('room', 30);
 $today = new DateTimeImmutable('now', new DateTimeZone('Europe/Athens'));
@@ -7,7 +8,7 @@ $maxGuests = max(array_map('intval', array_column($rooms, 'guests')));
 include 'includes/head.php';
 ?>
     <!-- Header Banner -->
-    <div class="banner-header section-padding valign bg-img bg-fixed" data-overlay-dark="1" data-background="img/slider/studios-apts-in-sidari-corfu.webp">
+    <div class="banner-header section-padding valign bg-img bg-fixed" data-overlay-dark="1" style="<?= e(banner_style($heroImage)) ?>">
         <div class="container">
             <div class="row">
                 <div class="col-md-12 text-left caption mt-90">

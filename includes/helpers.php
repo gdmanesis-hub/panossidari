@@ -59,6 +59,19 @@ function image_url(string $ref): string
     return url('/' . photo_src($ref, true));
 }
 
+/** The phone-size version of a page banner (img/slider/small/), or the banner itself when there is none. */
+function banner_small(string $src): string
+{
+    $small = 'img/slider/small/' . basename($src);
+    return is_file(ROOT_DIR . "/$small") ? $small : $src;
+}
+
+/** style="…" value of a page banner: css/style.css picks the small photo on phones. Full paths, as CSS reads them from css/. */
+function banner_style(string $src): string
+{
+    return "--banner: url('" . url($src) . "'); --banner-small: url('" . url(banner_small($src)) . "')";
+}
+
 /** 80 → "80", 85.5 → "85.5" */
 function price_text(int|float|string|null $v): string
 {

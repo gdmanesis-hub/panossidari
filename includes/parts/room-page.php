@@ -3,8 +3,8 @@
     <header class="header slider">
         <div class="owl-carousel owl-theme">
             <!-- The opacity on the image is made with "data-overlay-dark="number". You can change it using the numbers 0-9. -->
-<?php foreach ($room['photos'] as $photo): ?>
-            <div class="text-center item bg-img" data-overlay-dark="1" data-background="<?= e(photo_src($photo['image'])) ?>"></div>
+<?php foreach ($room['photos'] as $i => $photo): ?>
+            <div class="text-center item bg-img" data-overlay-dark="1" data-background="<?= e(photo_src($photo['image'])) ?>"<?php if ($i === 0): ?> style="background-image: url('<?= e(photo_src($photo['image'])) ?>')"<?php endif; ?>></div>
 <?php endforeach; ?>
         </div>
         <!-- arrow down -->

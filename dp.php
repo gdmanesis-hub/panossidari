@@ -1,9 +1,10 @@
 <?php
 $pageKey = 'dp';
+$heroImage = 'img/slider/canal-d-amour-corfu-apts.webp';
 include 'includes/head.php';
 ?>
     <!-- Header Banner -->
-    <div class="banner-header section-padding valign bg-img bg-fixed" data-overlay-dark="4" data-background="img/slider/canal-d-amour-corfu-apts.webp">
+    <div class="banner-header section-padding valign bg-img bg-fixed" data-overlay-dark="4" style="<?= e(banner_style($heroImage)) ?>">
         <div class="container">
             <div class="row">
                 <div class="col-md-12 caption mt-90">
@@ -134,11 +135,8 @@ include 'includes/head.php';
                     <p>The data you send to us via contact requests will remain with us until you request us to delete it, revoke your consent to storage or the purpose for data storage no longer applies (e.g. after your request has been processed). Mandatory legal provisions – in particular statutory retention periods – remain unaffected.</p>
 
                     <h2 id="plugins">4. Plugins and tools</h2>
-                    <h3>Google Web Fonts</h3>
-                    <p>This site uses web fonts, which are provided by Google, for the uniform display of fonts. When you access a page, your browser loads the required web fonts into your browser cache in order to display texts and fonts correctly.</p>
-                    <p>For this purpose, the browser you use must connect to Google's servers. This tells Google that this website was accessed from your IP address. The use of Google WebFonts is based on Art. 6 Para. 1 lit. f GDPR. The website operator has a legitimate interest in the uniform presentation of the typeface on its website. If appropriate consent has been requested (e.g. consent to the storage of cookies), processing is carried out exclusively on the basis of Art. 6 Para. 1 lit. a GDPR; consent can be revoked at any time.</p>
-                    <p>If your browser does not support web fonts, your computer will use a standard font.</p>
-                    <p>Further information about Google Web Fonts can be found at <a href="https://developers.google.com/fonts/faq" target="_blank" rel="noopener">https://developers.google.com/fonts/faq</a> and in Google's privacy policy: <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">https://policies.google.com/privacy?hl=en</a>.</p>
+                    <h3>Web fonts</h3>
+                    <p>This site uses web fonts for the uniform display of texts. They are stored on our own web server, so no connection to other companies is made to load them.</p>
                     <h3>Google Maps</h3>
                     <p>This site uses the map service Google Maps. The provider is Google Ireland Limited (&ldquo;Google&rdquo;), Gordon House, Barrow Street, Dublin 4, Ireland.</p>
                     <p>In order to use the functions of Google Maps, it is necessary to save your IP address. This information is usually transferred to a Google server in the USA and stored there. The provider of this site has no influence on this data transfer.</p>

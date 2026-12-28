@@ -16,9 +16,9 @@ $rooms = [
         'guests' => '2',
         'size' => '25-30 ㎡',
         'html' => <<<'HTML'
-<p>Only 2 minute walk from Apotripiti beach, Katerina's Apartments combine great location and relaxation. Beautifully decorated and located at ground floor level, Katerina's Apartment 2 is a comfortable studio apartment that sleeps two people, with a cozy bed, a kitchen and a balcony.</p>
-<p>Just 500m from Canal' d' amour and 1km from Sidari, the touristic centre, you can enjoy a convenient location as well as a peaceful getaway.</p>
-<p>At property, every room has a desk, a flat-screen TV, a private bathroom, bed linen and towels. Free WiFi is available to all guests.</p>
+<p>Katerina's Apartment 2 is a ground floor studio for two people, only a 2 minute walk from Apotripiti beach. The bedroom and the kitchen share one bright room, with a double bed, an open wardrobe, a desk with a mirror and glass doors that lead to the balcony.</p>
+<p>The kitchen has a fridge, a hob, a microwave, a toaster, a kettle and a dining table, so you can make breakfast or a simple dinner at home. The studio also has air conditioning, a flat-screen TV, a private bathroom and free WiFi. Bed linen and towels are included.</p>
+<p>Canal d'Amour is 500m away and the centre of Sidari, with its restaurants, bars and shops, is 1km away. The studio is a good choice for a couple.</p>
 HTML,
         'amenities' => $amenities,
         'card_image' => 'rooms/katerinas-studio-sidari-canaldamour.webp',
@@ -38,9 +38,9 @@ HTML,
         'guests' => '4',
         'size' => '25-30 ㎡',
         'html' => <<<'HTML'
-<p>Only 2 minute walk from Apotripiti beach, Katerina's Apartments combine great location and relaxation. Beautifully decorated and located at ground floor level, Katerina's apartment 3 offers comfort to the max with a cozy bedroom and a comfy couch in the living room that can be transformed into a relaxing bed, a spacious balcony and a fully equipped kitchen</p>
-<p>Just 500m from Canal' d' amour and 1km from Sidari, the touristic centre, you can enjoy a convenient location as well as a peaceful getaway.</p>
-<p>At property, every room has a desk, a flat-screen TV, a private bathroom, bed linen and towels. Free WiFi is available to all guests.</p>
+<p>Katerina's Apartment 3 is a ground floor apartment for up to four people, only a 2 minute walk from Apotripiti beach. It has a separate bedroom with a double bed, and a living room with a corner sofa that turns into a second bed.</p>
+<p>The fully equipped kitchen is open to the living room. It has a full-size fridge, a cooker with an oven, a washing machine and a dining table for four, which makes the apartment practical for families and longer stays. The living room and the bedroom both have air conditioning.</p>
+<p>There is also a spacious balcony, a desk, a flat-screen TV, a private bathroom with a shower and free WiFi. Bed linen and towels are included. Canal d'Amour is 500m away and the centre of Sidari is 1km away.</p>
 HTML,
         'amenities' => $amenities,
         'card_image' => 'rooms/apartment-sidari-corfu.webp',
@@ -61,9 +61,9 @@ HTML,
         'guests' => '4',
         'size' => '25-30 ㎡',
         'html' => <<<'HTML'
-<p>Only 2 minute walk from Apotripiti beach, Katerina's Apartments combine great location and relaxation. Beautifully decorated and featuring a wooden staircase, our romantic apartments offer comfort to the max with a cozy double bed in the spacious attic, a comfy couch that can be transformed into a relaxing bed, a cute balcony and a kitchen.</p>
-<p>Just 500m from Canal' d' amour and 1km from Sidari, the touristic centre, you can enjoy a convenient location as well as a peaceful getaway.</p>
-<p>At property, every room has a desk, a flat-screen TV, a private bathroom, bed linen and towels. Free WiFi is available to all guests.</p>
+<p>This first floor apartment is on two levels, joined by a wooden staircase, and sleeps up to four people. Upstairs, under the wooden beams of the roof, is a spacious attic bedroom with a double bed, a small dressing table and space for clothes and luggage.</p>
+<p>Downstairs is the living room, with a wooden ceiling, a flat-screen TV and a corner sofa that turns into a second bed. Next to it are the kitchen, with a fridge, a microwave and a dining table, and the private bathroom with a shower. The balcony is private too, with a table and two chairs.</p>
+<p>Apotripiti beach is a 2 minute walk away, Canal d'Amour 500m and the centre of Sidari 1km. Free WiFi, bed linen and towels are included. Please note that the bedroom is reached only by the stairs.</p>
 HTML,
         'amenities' => $amenities,
         'card_image' => 'rooms/katerinas-apartment-sidari-corfu.webp',
@@ -192,22 +192,22 @@ HTML,
 ];
 
 $gallery = ['items' => [
-        ['image' => 'apt-floor/8.webp', 'alt' => ''],
-        ['image' => 'apt-ground/apartment-for-rent-sidari-corfu.webp', 'alt' => ''],
-        ['image' => 'studio/studio-for-rent-sidari-corfu.webp', 'alt' => ''],
-        ['image' => 'sights/cape-drastis-corf-sidari-katerina-studio.webp', 'alt' => ''],
-        ['image' => 'sights/apotripiti-beach-sidari-corfu-apartments.webp', 'alt' => ''],
-        ['image' => 'rooms/apartment-sidari-corfu.webp', 'alt' => ''],
-        ['image' => 'rooms/canaldamour-sidari-apartments-studios.webp', 'alt' => ''],
-        ['image' => 'rooms/katerinas-apartment-sidari-corfu.webp', 'alt' => ''],
-        ['image' => 'apt-floor/two-floors-apartment-sidari-corfu.webp', 'alt' => ''],
-        ['image' => 'apt-ground/5.webp', 'alt' => ''],
-        ['image' => 'studio/6.webp', 'alt' => ''],
-        ['image' => 'studio/studio-for-rent-sidari-corfu.webp', 'alt' => ''],
-        ['image' => 'slider/canal-d-amour-corfu-apts.webp', 'alt' => ''],
-        ['image' => 'slider/studios-apts-in-sidari-corfu.webp', 'alt' => ''],
-        ['image' => 'slider/cape-drastis-apartments-studio-sidari.webp', 'alt' => ''],
-        ['image' => 'slider/katerinas-apt-sidari-corfu.webp', 'alt' => ''],
+        ['image' => 'apt-floor/8.webp', 'alt' => 'Attic bedroom with a double bed under wooden beams, first floor apartment'],
+        ['image' => 'apt-ground/apartment-for-rent-sidari-corfu.webp', 'alt' => 'Bedroom of the ground floor apartment, with a double bed, desk and round mirror'],
+        ['image' => 'studio/studio-for-rent-sidari-corfu.webp', 'alt' => 'Ground floor studio with a double bed and glass doors to the balcony'],
+        ['image' => 'sights/cape-drastis-corf-sidari-katerina-studio.webp', 'alt' => 'White cliffs and small islets at Cape Drastis, north-west Corfu'],
+        ['image' => 'sights/apotripiti-beach-sidari-corfu-apartments.webp', 'alt' => 'Apotripiti beach in Sidari, with sand, shallow water and cliffs'],
+        ['image' => 'rooms/apartment-sidari-corfu.webp', 'alt' => 'Bedroom of the ground floor apartment, with open wardrobe and air conditioning'],
+        ['image' => 'rooms/canaldamour-sidari-apartments-studios.webp', 'alt' => 'Aerial view of a long rocky islet off the coast of Sidari'],
+        ['image' => 'rooms/katerinas-apartment-sidari-corfu.webp', 'alt' => 'Double bed with fresh towels in the attic of the first floor apartment'],
+        ['image' => 'apt-floor/two-floors-apartment-sidari-corfu.webp', 'alt' => 'Living room with corner sofa, TV and wooden staircase, first floor apartment'],
+        ['image' => 'apt-ground/5.webp', 'alt' => 'Living room of the ground floor apartment, with corner sofa, armchair and TV'],
+        ['image' => 'studio/6.webp', 'alt' => 'Studio kitchen with fridge, hob, microwave and dining table'],
+        ['image' => 'studio/studio-for-rent-sidari-corfu.webp', 'alt' => 'Double bed in the ground floor studio, with fresh towels and bedside lamps'],
+        ['image' => 'slider/canal-d-amour-corfu-apts.webp', 'alt' => 'Aerial view of the cliffs and turquoise water of Canal d\'Amour, Sidari'],
+        ['image' => 'slider/studios-apts-in-sidari-corfu.webp', 'alt' => 'Katerina\'s Apartments in Sidari, a two-storey building with balconies'],
+        ['image' => 'slider/cape-drastis-apartments-studio-sidari.webp', 'alt' => 'Studio with a double bed, desk, TV and air conditioning'],
+        ['image' => 'slider/katerinas-apt-sidari-corfu.webp', 'alt' => 'Ground floor apartment bedroom with a double bed and light curtains'],
 ]];
 
 $settings = [

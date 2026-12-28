@@ -42,6 +42,25 @@
 ------------------------------------------------------- */
 
 
+/* ======= Fonts (SIL Open Font License, Latin characters only) ======= */
+@font-face {
+    font-family: 'Barlow';
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/barlow.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Barlow Condensed';
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/barlow-condensed.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Gilda Display';
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/gilda-display.woff2') format('woff2');
+}
 /* ======= Basic style ======= */
 html,
 body {
@@ -1357,6 +1376,14 @@ hr {
 
 
 /* ======= Slider style (Inner Page Slider) ======= */
+/* Before the slider script starts: its full height with the first photo, so the page below does not jump */
+.slider .owl-carousel:not(.owl-loaded) {
+    display: block;
+    height: 100vh;
+}
+.slider .owl-carousel:not(.owl-loaded) .item:not(:first-child) {
+    display: none;
+}
 .slider .owl-item {
     height: 100vh;
     position: relative;
@@ -1725,6 +1752,12 @@ hr {
 /* ======= Page Banner Header style ======= */
 .banner-header {
     height: 60vh;
+    background-image: var(--banner);
+}
+@media (max-width: 767px) {
+    .banner-header {
+        background-image: var(--banner-small);
+    }
 }
 
 .banner-header.full-height{

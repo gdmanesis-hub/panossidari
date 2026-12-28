@@ -1,5 +1,6 @@
 <?php
 $pageKey = 'index';
+$heroImage = 'img/slider/katerinas-apt-sidari-corfu.webp'; // first slide in js/custom.js
 include 'includes/head.php';
 ?>
     
