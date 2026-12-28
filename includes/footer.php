@@ -17,6 +17,9 @@
                                 <li><a href="contact.php">Contact</a></li>
                                 <li><a href="dp.php">Privacy Policy</a></li>
                                 <li><a href="dp.php#cookies">Cookies Policy</a></li>
+<?php if (GA4_ID !== ''): ?>
+                                <li><a href="#" data-consent-reset>Cookie Settings</a></li>
+<?php endif; ?>
                             </ul>
                         </div>
                     </div>

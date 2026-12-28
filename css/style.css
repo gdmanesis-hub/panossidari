@@ -5209,3 +5209,47 @@ select {
         top: 120px;
     }
 }
+
+/* Cookie banner (includes/consent.php) */
+.cookie-consent {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 30px;
+    padding: 18px 24px;
+    background: #222;
+}
+.cookie-consent[hidden] {
+    display: none;
+}
+.cookie-consent p {
+    margin: 0;
+    color: #fff;
+}
+.cookie-consent a {
+    color: #fff;
+    text-decoration: underline;
+}
+.cookie-consent-actions {
+    display: flex;
+    gap: 12px;
+}
+.cookie-consent button {
+    min-width: 110px;
+    padding: 10px 20px;
+    border: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+.cookie-consent button:hover,
+.cookie-consent button:focus-visible {
+    background: #fff;
+    color: #222;
+}
