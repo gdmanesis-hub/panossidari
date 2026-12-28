@@ -1,0 +1,24 @@
+# Admin-only settings.
+
+# Upload limits (a backup zip may be up to 64 MB; images stay capped at 8 MB in lib/images.php, ten per save) for mod_php setups (php-fpm/CGI read .user.ini instead). The IfModule wrappers keep
+# other SAPIs from failing with a 500 on unknown php_value directives.
+<IfModule mod_php.c>
+php_value upload_max_filesize 64M
+php_value post_max_size 100M
+</IfModule>
+<IfModule mod_php7.c>
+php_value upload_max_filesize 64M
+php_value post_max_size 100M
+</IfModule>
+<IfModule php_module>
+php_value upload_max_filesize 64M
+php_value post_max_size 100M
+</IfModule>
+
+# The admin ships no inline script or style, so its CSP has no 'unsafe-inline' (the site-wide one does).
+<IfModule mod_headers.c>
+Header always unset Content-Security-Policy
+Header always unset Referrer-Policy
+# (lib/bootstrap.php sends the admin value, same-origin; unsetting the site-wide one avoids two conflicting headers)
+Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+</IfModule>
