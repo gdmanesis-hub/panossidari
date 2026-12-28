@@ -1,10 +1,10 @@
 Options -Indexes
 
 # Page fragments are included by PHP, never requested directly
-RedirectMatch 404 /includes/
+RedirectMatch 404 (?i)/includes/
 
 # Git data must never be readable from the web
-RedirectMatch 404 /\.git
+RedirectMatch 404 (?i)/(\.git|git~[0-9]|gitign~[0-9])
 
 AddType image/webp .webp
 AddType font/woff2 .woff2
