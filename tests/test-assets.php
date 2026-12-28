@@ -34,3 +34,14 @@ test('assets: every page banner exists, has a phone-size version, and the CSS sh
     }
     assert_eq(5, $n);
 });
+
+test('photos: content saved with an old number name shows the renamed file, thumbnail included', function () {
+    foreach (RENAMED_PHOTOS as $old => $new) {
+        foreach (['jpg', 'webp'] as $ext) {
+            assert_true(is_file(image_file("$old.$ext")), "$old.$ext");
+            assert_eq("img/$new.$ext", photo_src("$old.$ext"));
+        }
+    }
+    assert_eq('img/thumbs/studio-studio-kitchen-sidari-corfu.webp', photo_src('studio/6.webp', true));
+    assert_eq('img/team/1.webp', photo_src('team/1.webp'));
+});

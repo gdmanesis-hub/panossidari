@@ -16,15 +16,46 @@ function is_upload(string $ref): bool
     return str_starts_with($ref, 'media/');
 }
 
+/** Photos that had a number as their name: saved content and old backups may still use it. */
+const RENAMED_PHOTOS = [
+    'studio/3' => 'studio/studio-double-bed-and-kitchen-sidari',
+    'studio/4' => 'studio/studio-open-plan-room-sidari-corfu',
+    'studio/5' => 'studio/studio-double-bed-sidari-corfu',
+    'studio/6' => 'studio/studio-kitchen-sidari-corfu',
+    'studio/7' => 'studio/studio-bed-and-desk-sidari-corfu',
+    'apt-ground/3' => 'apt-ground/ground-floor-apartment-bedroom-wardrobe-sidari',
+    'apt-ground/4' => 'apt-ground/ground-floor-apartment-bathroom-sidari',
+    'apt-ground/5' => 'apt-ground/ground-floor-apartment-living-room-sidari',
+    'apt-ground/6' => 'apt-ground/ground-floor-apartment-living-room-tv-sidari',
+    'apt-ground/7' => 'apt-ground/ground-floor-apartment-sofa-and-kitchen-sidari',
+    'apt-ground/8' => 'apt-ground/ground-floor-apartment-kitchen-sidari',
+    'apt-floor/3' => 'apt-floor/first-floor-apartment-corner-sofa-sidari',
+    'apt-floor/4' => 'apt-floor/first-floor-apartment-living-room-and-kitchen-sidari',
+    'apt-floor/5' => 'apt-floor/first-floor-apartment-kitchen-sidari',
+    'apt-floor/6' => 'apt-floor/first-floor-apartment-attic-bedroom-sidari',
+    'apt-floor/7' => 'apt-floor/first-floor-apartment-attic-bed-and-desk-sidari',
+    'apt-floor/8' => 'apt-floor/first-floor-apartment-attic-double-bed-sidari',
+    'apt-floor/9' => 'apt-floor/first-floor-apartment-bathroom-sidari',
+];
+
+/** The present name of an image ref. */
+function current_ref(string $ref): string
+{
+    $new = RENAMED_PHOTOS[(string) preg_replace('/\.\w+$/', '', $ref)] ?? null;
+    return $new === null ? $ref : $new . strrchr($ref, '.');
+}
+
 /** Filesystem path of an image ref. */
 function image_file(string $ref): string
 {
+    $ref = current_ref($ref);
     return str_starts_with($ref, 'media/') ? DATA_DIR . '/uploads/' . substr($ref, 6) : ROOT_DIR . '/img/' . $ref;
 }
 
 /** The ref to serve for $ref: its 800px thumbnail when asked for and present, else the WebP twin of an upload, else $ref. */
 function photo_ref(string $ref, bool $thumb = false): string
 {
+    $ref = current_ref($ref);
     if (str_starts_with($ref, 'media/')) {
         $id = substr($ref, 0, -4);
         $options = $thumb ? ["$id-t.webp", "$id.webp"] : ["$id.webp"];
