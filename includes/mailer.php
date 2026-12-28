@@ -3,7 +3,9 @@
 // They answer in plain text; js/custom.js shows the answer to the visitor.
 declare(strict_types=1);
 
-const MAIL_TO = 'info@katerinaaptssidari.com';
+require_once __DIR__ . '/content.php';
+
+define('MAIL_TO', CONTACT_EMAIL); // edited in the admin (Ρυθμίσεις)
 const MAIL_FROM = 'no-reply@katerinaaptssidari.com'; // TODO: change to the live domain once it is known
 
 function answer(int $status, string $text): never

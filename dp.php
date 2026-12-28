@@ -1,6 +1,5 @@
 <?php
-$pageTitle = 'Privacy Policy - Katerina\'s Apartments & Studios';
-$pageDescription = 'How Katerina\'s Apartments & Studios handles personal data on this website.';
+$pageKey = 'dp';
 include 'includes/head.php';
 ?>
     <!-- Header Banner -->
@@ -30,7 +29,7 @@ include 'includes/head.php';
                         <div class="reservations">
                             <div class="icon"><span class="flaticon-call"></span></div>
                             <div class="text">
-                                <p>Call Us</p> <a href="tel:+306979011943">+30 6979 011 943</a>
+                                <p>Call Us</p> <a href="tel:<?= e(CONTACT_PHONE_INTL) ?>"><?= e(CONTACT_PHONE) ?></a>
                             </div>
                         </div>
                     </nav>
@@ -66,9 +65,9 @@ include 'includes/head.php';
                     <p>The responsible body for data processing on this website is:</p>
                     <address>
                         <strong>Katerina Apartments</strong><br>
-                        Melitsa, 490 81 Sidari, Corfu, Greece<br>
-                        Telephone: <a href="tel:+306979011943">+30 6979 011 943</a><br>
-                        Email: <a href="mailto:info@katerinaaptssidari.com">info@katerinaaptssidari.com</a>
+                        <?= e(CONTACT_ADDRESS) ?>, <?= e(CONTACT_COUNTRY) ?><br>
+                        Telephone: <a href="tel:<?= e(CONTACT_PHONE_INTL) ?>"><?= e(CONTACT_PHONE) ?></a><br>
+                        Email: <a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a>
                     </address>
                     <p>The responsible body is the natural or legal person who alone or jointly with others decides on the purposes and means of processing personal data (e.g. names, email addresses, etc.).</p>
                     <h3>Storage duration</h3>

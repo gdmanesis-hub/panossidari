@@ -593,7 +593,7 @@ var form = $('.contact__form'),
         var type = xhr.getResponseHeader('Content-Type') || '';
         var text = type.indexOf('text/plain') === 0 && xhr.responseText
             ? xhr.responseText
-            : 'Sorry, your message could not be sent. Please email us at info@katerinaaptssidari.com.';
+            : 'Sorry, your message could not be sent. Please email us at ' + document.body.getAttribute('data-email') + '.';
         message.removeClass('alert-success').addClass('alert-danger').text(text).fadeIn();
     }
     form.submit(function (e) {

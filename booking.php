@@ -1,10 +1,9 @@
 <?php
-$pageTitle = 'Book Your Stay - Katerina\'s Apartments, Sidari, Corfu';
-$pageDescription = 'Send a booking request for a studio or apartment at Katerina\'s Apartments in Sidari, Corfu. We check availability and reply to you.';
-$rooms = require __DIR__ . '/includes/rooms.php';
-$selected = $_GET['room'] ?? '';
+$pageKey = 'booking';
+require __DIR__ . '/includes/content.php';
+$selected = query_str('room', 30);
 $today = new DateTimeImmutable('now', new DateTimeZone('Europe/Athens'));
-$maxGuests = max(array_column($rooms, 'guests'));
+$maxGuests = max(array_map('intval', array_column($rooms, 'guests')));
 include 'includes/head.php';
 ?>
     <!-- Header Banner -->
@@ -34,7 +33,7 @@ include 'includes/head.php';
                                 <select id="room" name="room" required>
                                     <option value="">Choose a room</option>
 <?php foreach ($rooms as $key => $room): ?>
-                                    <option value="<?= $key ?>" data-guests="<?= $room['guests'] ?>"<?= $key === $selected ? ' selected' : '' ?>><?= htmlspecialchars($room['name']) ?> (up to <?= $room['guests'] ?> guests)</option>
+                                    <option value="<?= e($key) ?>" data-guests="<?= (int) $room['guests'] ?>"<?= $key === $selected ? ' selected' : '' ?>><?= e($room['name']) ?> (up to <?= (int) $room['guests'] ?> guests)</option>
 <?php endforeach; ?>
                                 </select>
                             </div>
@@ -104,13 +103,13 @@ include 'includes/head.php';
                     <div class="reservations mb-30">
                         <div class="icon"><span class="flaticon-call"></span></div>
                         <div class="text">
-                            <p>Phone</p> <a href="tel:+306979011943">+30 6979 011 943</a>
+                            <p>Phone</p> <a href="tel:<?= e(CONTACT_PHONE_INTL) ?>"><?= e(CONTACT_PHONE) ?></a>
                         </div>
                     </div>
                     <div class="reservations">
                         <div class="icon"><span class="flaticon-envelope"></span></div>
                         <div class="text">
-                            <p>Email</p> <a href="mailto:info@katerinaaptssidari.com">info[at]katerinaaptssidari.com</a>
+                            <p>Email</p> <a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(email_shown()) ?></a>
                         </div>
                     </div>
                 </div>

@@ -16,9 +16,9 @@
                     <li class="nav-item"><a class="nav-link" href="about.php">About</a></li>
                     <li class="nav-item dropdown"> <span class="nav-link"> Rooms <i class="ti-angle-down"></i></span>
                         <ul class="dropdown-menu last">
-                            <li class="dropdown-item"><a href="studio.php">Studio Ground Floor</a></li>
-                            <li class="dropdown-item"><a href="apt-ground.php">Apartment Ground Floor</a></li>
-                            <li class="dropdown-item"><a href="apt-floor.php">Apartment 1st Floor</a></li>
+<?php foreach ($rooms as $key => $room): ?>
+                            <li class="dropdown-item"><a href="<?= e($key) ?>.php"><?= e($room['name']) ?></a></li>
+<?php endforeach; ?>
                         </ul>
                     </li>
                     <li class="nav-item"><a class="nav-link" href="index.php#explore">Explore</a></li>

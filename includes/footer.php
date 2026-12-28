@@ -4,8 +4,7 @@
                     <div class="col-md-4">
                         <div class="footer-column footer-about">
                             <h3 class="footer-title">About Katerina's Apts</h3>
-                            <p class="footer-about-text">Katerina's Apartments is a small apartment block that consists of 6 apartments.
-Apartments 1, 2 and 3 are on the ground floor and apartments 4, 5 and 6 are on the 1st floor. Apartment 6 is on the first floor and it has two levels.</p> 
+                            <p class="footer-about-text"><?= e($pages['about']['footer_text']) ?></p> 
                         </div>
                     </div>
                     <div class="col-md-3 offset-md-1">
@@ -24,10 +23,10 @@ Apartments 1, 2 and 3 are on the ground floor and apartments 4, 5 and 6 are on t
                     <div class="col-md-4">
                         <div class="footer-column footer-contact">
                             <h3 class="footer-title">Contact</h3>
-                            <p class="footer-contact-text">Melitsa, 490 81 Sidari, Corfu<br>Greece</p>
+                            <p class="footer-contact-text"><?= e(CONTACT_ADDRESS) ?><br><?= e(CONTACT_COUNTRY) ?></p>
                             <div class="footer-contact-info">
-                                <p class="footer-contact-phone"><span class="flaticon-call"></span><a href="tel:+306979011943">+30 6979 011 943</a></p>
-                                <p class="footer-contact-mail">info[at]katerinaaptssidari.com</p>
+                                <p class="footer-contact-phone"><span class="flaticon-call"></span><a href="tel:<?= e(CONTACT_PHONE_INTL) ?>"><?= e(CONTACT_PHONE) ?></a></p>
+                                <p class="footer-contact-mail"><?= e(email_shown()) ?></p>
                             </div>
                         </div>
                     </div>

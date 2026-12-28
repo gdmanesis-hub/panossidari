@@ -1,6 +1,5 @@
 <?php
-$pageTitle = 'Contact - Katerina\'s Apartments, Sidari, Corfu';
-$pageDescription = 'Contact Katerina\'s Apartments & Studios in Sidari, Corfu, with any question about your stay. Phone, email and map.';
+$pageKey = 'contact';
 include 'includes/head.php';
 ?>
     <!-- Header Banner -->
@@ -24,23 +23,23 @@ include 'includes/head.php';
                     <div class="reservations mb-30">
                         <div class="icon"><span class="flaticon-envelope"></span></div>
                         <div class="text">
-                            <p>Reservation</p> <a href="mailto:info@katerinaaptssidari.com">info[at]katerinaaptssidari.com</a>
+                            <p>Reservation</p> <a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(email_shown()) ?></a>
                         </div>
                     </div>
                     <div class="reservations mb-30">
                         <div class="icon"><span class="flaticon-call"></span></div>
                         <div class="text">
                             <p>Info</p> 
-                            <a href="tel:+306979011943">+30 6979 011 943</a>
+                            <a href="tel:<?= e(CONTACT_PHONE_INTL) ?>"><?= e(CONTACT_PHONE) ?></a>
                         </div>
                     </div>
                     <div class="reservations">
                         <div class="icon"><span class="flaticon-location-pin"></span></div>
                         <div class="text">
                             <p>Address</p>
-                             Melitsa, 490 81 Sidari, Corfu
+                             <?= e(CONTACT_ADDRESS) ?>
                            <br>
-                      Greece</div>
+                      <?= e(CONTACT_COUNTRY) ?></div>
                     </div>
                 </div>
                 <div class="col-md-5 mb-30 offset-md-1">

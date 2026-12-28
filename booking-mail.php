@@ -14,7 +14,6 @@ function date_field(string $key): ?DateTimeImmutable
     return $date && $date->format('Y-m-d') === $value ? $date : null;
 }
 
-$rooms = require __DIR__ . '/includes/rooms.php';
 $room = $rooms[field('room', 30)] ?? null;
 $checkIn = date_field('checkin');
 $checkOut = date_field('checkout');
@@ -41,7 +40,7 @@ if ($checkOut <= $checkIn) {
 if ($adults === false || $children === false) {
     answer(422, 'Please enter the number of guests, with at least one adult.');
 }
-if ($adults + $children > $room['guests']) {
+if ($adults + $children > (int) $room['guests']) {
     answer(422, "The {$room['name']} takes up to {$room['guests']} guests, children included.");
 }
 if ($name === '' || $phone === '') {

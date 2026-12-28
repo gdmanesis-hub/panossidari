@@ -1,17 +1,16 @@
 <?php
 // Shared page head: doctype, <head>, preloader, scroll-to-top button and the navbar.
-// Each page sets $pageTitle and $pageDescription before including this file.
-$siteName = "Katerina's Apartments & Studios";
-$pageTitle = $pageTitle ?? $siteName . ' - Sidari, Corfu';
-$pageDescription = $pageDescription ?? '';
+// Each page sets $pageKey (a key of the "seo" settings) before including this file.
+require_once __DIR__ . '/content.php';
+$seo = $settings['seo'][$pageKey ?? ''] ?? ['title' => SITE_NAME . ' - Sidari, Corfu', 'description' => ''];
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
-    <meta name="description" content="<?= htmlspecialchars($pageDescription, ENT_QUOTES, 'UTF-8') ?>">
+    <title><?= e($seo['title']) ?></title>
+    <meta name="description" content="<?= e($seo['description']) ?>">
     <link rel="icon" href="img/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +19,7 @@ $pageDescription = $pageDescription ?? '';
     <link rel="stylesheet" href="css/plugins.css?v=<?= filemtime(__DIR__ . '/../css/plugins.css') ?>">
     <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/../css/style.css') ?>">
 </head>
-<body>
+<body data-email="<?= e(CONTACT_EMAIL) ?>">
     <!-- Progress scroll totop -->
     <div class="progress-wrap cursor-pointer">
         <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
