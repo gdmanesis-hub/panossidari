@@ -1,3 +1,12 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Admin content: edited on the server, never in git
+/data/
+
+# HTML snapshots of tools/snapshot.php
+/tests/snapshots/
+
+# Local project material (zips): never in git, never uploaded
+/_project/

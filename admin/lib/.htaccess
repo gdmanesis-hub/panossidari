@@ -1,0 +1,2 @@
+# Never served: code and internal files only (the root .htaccess blocks this folder too)
+Require all denied

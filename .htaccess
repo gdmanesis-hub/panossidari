@@ -1,5 +1,18 @@
 Options -Indexes
 
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Internal folders: content store, code, tests. Only the original request is checked, so /media/ below still works.
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^(data|docs|tests|tools|includes|admin/lib|_project)(/|$) - [F,L,NC]
+# Photos uploaded in the admin: /media/<id>.jpg, <id>.webp and <id>-t.webp are in data/uploads/
+RewriteRule ^media/([a-f0-9]{16}(?:\.jpg|(?:-t)?\.webp))$ data/uploads/$1 [L]
+</IfModule>
+
+<FilesMatch "\.(md|log|sql|bak|ini)$">
+    Require all denied
+</FilesMatch>
+
 # Page fragments are included by PHP, never requested directly
 RedirectMatch 404 (?i)/includes/
 
